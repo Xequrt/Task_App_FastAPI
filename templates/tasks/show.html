@@ -3,12 +3,14 @@
 {% block title %}{{ task.title }}{% endblock %}
 
 {% block content %}
+<article>
   <h1>{{ task.title }}</h1>
   <p>Идентификатор: {{ task.id }}</p>
   {% if task.completed %}
-    <p>Задача выполнена</p>
+  <p>Задача выполнена</p>
   {% else %}
-    <p>Задача ожидает выполнения</p>
+  <p>Задача ожидает выполнения</p>
   {% endif %}
-  <a href="/tasks">К списку задач</a>
+</article>
+<a href="/tasks">К списку задач</a>
 {% endblock %}
