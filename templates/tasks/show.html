@@ -12,5 +12,5 @@
   <p>Задача ожидает выполнения</p>
   {% endif %}
 </article>
-<a href="/tasks">К списку задач</a>
+<a href="{{ url_for('task_list') }}">К списку задач</a>
 {% endblock %}

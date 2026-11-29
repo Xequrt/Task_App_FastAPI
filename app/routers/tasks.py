@@ -15,7 +15,7 @@ tasks: list[TaskData] = [
 ]
 
 
-@router.get("", response_class=HTMLResponse)
+@router.get("", response_class=HTMLResponse, name="task_list")
 async def list_tasks(request: Request) -> Response:
     return templates.TemplateResponse(
         request=request,
@@ -37,11 +37,17 @@ async def show_tag(
     items = "".join(f"<li>{task['title']}</li>" for task in filtered_tasks)
     return f"<h1>Задачи</h1><ul>{items}</ul>"
 
-@router.get("/new", response_class=HTMLResponse)
+@router.get("/new", response_class=HTMLResponse, name="new_task")
 async def new_task() -> str:
     return "<h1>Новая задача</h1>"
 
-@router.get("/{task_id}", response_class=HTMLResponse)
+@router.get("/first", response_class=RedirectResponse, name="task_first")
+async def task_first(request: Request) -> RedirectResponse:
+    first_task = tasks[0]
+    task_id = first_task["id"]
+    return RedirectResponse(url=request.url_for("task_detail", task_id=task_id))
+
+@router.get("/{task_id}", response_class=HTMLResponse, name="task_detail")
 async def show_task(
     request: Request,
     task_id: Annotated[int, Path(gt=0)],

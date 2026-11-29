@@ -1,18 +1,22 @@
 <!DOCTYPE html>
 <html lang="ru">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Task App{% endblock %}</title>
-    <link rel="stylesheet" href="{{ url_for('static', path='/styles.css') }}" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Task App{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='/styles.css') }}" />
 </head>
-  <body>
-    <header>
-      <nav>
-        <a {% if request.url.path.startswith("/tasks") %}class="active"{% endif %} href="/tasks">Task App</a>
-        <a {% if request.url.path == "/about" %}class="active"{% endif %} href="/about">Info App</a>
-      </nav>
-    </header>
-    <main>{% block content %}{% endblock %}</main>
-  </body>
+
+<body>
+  <header>
+    <nav>
+      <a {% if request.url.path.startswith("/tasks") %}class="active" {% endif %} href="{{ url_for('task_list') }}">Task
+        App</a>
+      <a {% if request.url.path=="/about" %}class="active" {% endif %} href="{{ url_for('about') }}">Info App</a>
+    </nav>
+  </header>
+  <main>{% block content %}{% endblock %}</main>
+</body>
+
 </html>
